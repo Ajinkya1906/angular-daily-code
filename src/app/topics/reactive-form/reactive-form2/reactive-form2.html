@@ -1,15 +1,14 @@
-<h1>🚀 FormBuilder Demo</h1>
+<h1>🚀 FormBuilder Demo22222222</h1>
 
 <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
 
   <!-- First Name -->
   <p>
-    <label>First Name:</label>
-    <input type="text" formControlName="firstName">
+    First Name: <input formControlName="firstName" />
 
-    @if (registerForm.get('firstName')?.invalid &&
-         registerForm.get('firstName')?.touched) {
-      <span style="color: red; display: block;">
+    @if (registerForm.get('firstName')?.hasError('required')
+         && registerForm.get('firstName')?.touched) {
+      <span style="color:red">
         First Name is required.
       </span>
     }
@@ -17,12 +16,11 @@
 
   <!-- Last Name -->
   <p>
-    <label>Last Name:</label>
-    <input type="text" formControlName="lastName">
+    Last Name: <input formControlName="lastName" />
 
-    @if (registerForm.get('lastName')?.invalid &&
-         registerForm.get('lastName')?.touched) {
-      <span style="color: red; display: block;">
+    @if (registerForm.get('lastName')?.hasError('required')
+         && registerForm.get('lastName')?.touched) {
+      <span style="color:red">
         Last Name is required.
       </span>
     }
@@ -30,20 +28,20 @@
 
   <!-- Email -->
   <p>
-    <label>Email:</label>
-    <input type="email" formControlName="email">
+    Email: <input formControlName="email" />
 
-    @if (registerForm.get('email')?.invalid &&
-         registerForm.get('email')?.touched) {
-      <span style="color: red; display: block;">
-        Enter a valid email address.
+    @if (registerForm.get('email')?.hasError('required')
+         && registerForm.get('email')?.touched) {
+      <span style="color:red">
+        Email is required.
       </span>
     }
   </p>
 
-  <!-- Submit Button -->
-  <button type="submit" >
+  <button type="submit" [disabled]="registerForm.invalid">
     Submit
   </button>
 
 </form>
+
+<h3>{{ registerForm.value | json }}</h3>

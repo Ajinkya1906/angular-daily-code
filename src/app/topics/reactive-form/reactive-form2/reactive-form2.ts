@@ -1,9 +1,10 @@
+import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-reactive-form2',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,JsonPipe],
   templateUrl: './reactive-form2.html',
   styleUrl: './reactive-form2.css',
 })
