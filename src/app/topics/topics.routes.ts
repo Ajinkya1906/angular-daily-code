@@ -89,4 +89,19 @@ export const TOPICS_ROUTES: Routes = [
      ), 
 },
 
+{
+   path : 'template-driven-form/template-driven-form-1',
+   loadComponent: () =>
+     import('./template-driven-form/template-driven-form1/template-driven-form1').then(
+       m => m.TemplateDrivenForm1
+     ), 
+},
+{
+   path : 'template-driven-form/template-driven-form-2',
+   loadComponent: () =>
+     import('./template-driven-form/template-driven-form2/template-driven-form2').then(
+       m => m.TemplateDrivenForm2
+     ), 
+}
+
 ];

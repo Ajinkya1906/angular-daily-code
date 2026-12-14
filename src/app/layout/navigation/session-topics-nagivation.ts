@@ -113,12 +113,7 @@ export const SESSION_TOPICS_NAVIGATION: readonly Topic[] = [
         id: 'template-driven-form-2',
         title: 'Template Driven Form 2',
         route: '/dashboard/template-driven-form/template-driven-form-2',
-      },
-      {
-        id: 'template-driven-form-3',
-        title: 'Template Driven Form 3',
-        route: '/dashboard/template-driven-form/template-driven-form-3',
-      },
+      }
     ],
   },
 ];
