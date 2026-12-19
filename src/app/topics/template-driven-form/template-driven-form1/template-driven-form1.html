@@ -1,1 +1,62 @@
-<p>template-driven-form1 works!</p>
+<h1>Template Driven Form</h1>
+
+<form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+
+  <!-- Name -->
+  <label>Name:</label>
+  <input
+    type="text"
+    name="name"
+    ngModel
+    required
+    placeholder="Enter Name"
+  />
+
+  <br><br>
+
+  <!-- Email -->
+  <label>Email:</label>
+  <input
+    type="email"
+    name="email"
+    ngModel
+    required
+    email
+    placeholder="Enter Email"
+  />
+<br>
+  <!-- Age -->
+  <label>Age:</label>
+<input type="number" name="age" ngModel #age="ngModel" required min="1">
+
+@if(age.hasError('required') && age.touched){
+  <span style="color:red">Age is Required.</span>
+}
+
+@if(age.hasError('min') && age.touched){
+  <span style="color:red">Age cannot below 1.</span>
+}
+
+
+  <br><br>
+
+  <!-- City -->
+  <label>Select City:</label>
+
+  <select name="city" ngModel required>
+    <option value="" disabled>Select City</option>
+
+    @for (city of cities; track city) {
+      <option [value]="city">{{ city }}</option>
+    }
+  </select>
+
+  <br><br>
+
+  <button type="submit">Submit</button>
+
+</form>
+
+<!-- Form Values -->
+<h3>Form Values:</h3>
+<pre>{{ userForm.value | json }}</pre>
