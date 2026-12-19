@@ -1,1 +1,16 @@
-<p>child2 works!</p>
+
+<h3>Child 2 Component</h3>
+
+<p>Enter data to send to Parent:</p>
+
+<input
+  type="number"
+  [(ngModel)]="c2"
+  placeholder="Enter Child Data"
+/>
+&nbsp;
+<button
+  type="button"
+  (click)="sendData()">
+  Send Data to Parent
+</button>

@@ -1,1 +1,42 @@
-<p>parent works!</p>
+
+<div style="border: 2px solid blue; padding: 15px;">
+
+  <h2>Parent Component</h2>
+
+  <p>My Own Data: {{ parentData }}</p>
+
+  <input
+    type="number"
+    [(ngModel)]="parentData"
+    placeholder="Enter Parent Data"
+  />
+
+  <hr>
+
+  <div style="display: flex; gap: 15px;">
+
+    <!-- Child 1 -->
+    <div style="border: 2px solid green; padding: 15px; flex: 1;">
+
+      <app-child1
+        [c1getData]="parentData">
+      </app-child1>
+
+    </div>
+
+    <!-- Child 2 -->
+    <div style="border: 2px solid orange; padding: 15px; flex: 1;">
+
+      <app-child2
+        (event)="getDataFromChild2($event)">
+      </app-child2>
+
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h3>Data Received from Child 2: {{ fromC2 }}</h3>
+
+</div>
