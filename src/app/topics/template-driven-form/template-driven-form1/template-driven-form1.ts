@@ -10,7 +10,7 @@ import {FormsModule, NgForm} from '@angular/forms';
   styleUrl: './template-driven-form1.css',
 })
 export class TemplateDrivenForm1 {
-   cities: string[] = ['Pune','Mumbai','Nagpur','Yavatmal','ABC'];
+   cities: string[] = ['Pune','Mumbai','Nagpur','Yavatmal','Nashik'];
   disabled: boolean = true;
 
    onSubmit(form:NgForm){
